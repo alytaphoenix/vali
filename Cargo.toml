@@ -1,0 +1,76 @@
+[package]
+name = "vali"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.96.1"
+description = "Keyboard-first Ratatui command center for durable local bots"
+license = "MIT"
+
+[dependencies]
+# --- TUI (pinned per plan §1) ---
+ratatui = "0.30.2"
+ratatui-textarea = "0.9.5"
+crossterm = { version = "0.29", features = ["event-stream"] }
+
+# --- Async runtime (tokio features per plan §1) ---
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "io-util", "sync", "time", "net"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# --- ACP (Agent Client Protocol, pinned in lockstep with forseti) ---
+agent-client-protocol = { version = "=5.10.0", default-features = false, features = ["process", "stdio"] }
+
+# --- Serialization ---
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+toml = "0.8"
+
+# --- Storage shared with Forseti (exact pin to match forseti) ---
+redb = "=4.6.0"
+
+# --- MCP (must match forseti; default features off) ---
+rmcp = { version = "=3.11.0", default-features = false, features = ["server", "client", "transport-io", "transport-child-process"] }
+
+# --- Webhooks / outbound sender ---
+axum = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# --- Sibling Forseti checkout (path dependency, plan §1) ---
+forseti = { path = "../forseti" }
+
+# --- CLI subcommands ---
+clap = { version = "4", features = ["derive"] }
+
+# --- Data root / paths ---
+directories = "5"
+
+# --- IDs ---
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+
+# --- Time / scheduling ---
+chrono = { version = "0.4", features = ["clock", "serde"] }
+cron = "0.15"
+
+# --- Command-line escaping ---
+shell-escape = "0.1"
+
+# --- Error ergonomics ---
+thiserror = "2"
+tracing = "0.1"
+anyhow = "1"
+
+# --- Crypto / hashing / encoding ---
+rand = "0.9"
+sha2 = "0.10"
+subtle = "2"
+base64 = "0.22"
+regex = "1"
+
+# --- Platform ---
+libc = "0.2"
+
+[dependencies.tempfile]
+version = "3"
+
+[profile.release]
+lto = "thin"
