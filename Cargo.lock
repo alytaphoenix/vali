@@ -1824,7 +1824,8 @@ dependencies = [
 
 [[package]]
 name = "forseti"
-version = "1.0.0"
+version = "1.1.0"
+source = "git+https://github.com/alytaphoenix/forseti#835f35897cc259858c4e836c85c7b10d7eeccbdd"
 dependencies = [
  "agent-client-protocol",
  "base64 0.22.1",

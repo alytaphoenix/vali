@@ -35,8 +35,8 @@ rmcp = { version = "=3.11.0", default-features = false, features = ["server", "c
 axum = "0.8"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 
-# --- Sibling Forseti checkout (path dependency, plan §1) ---
-forseti = { path = "../forseti" }
+# --- Forseti (git dependency on public repo) ---
+forseti = { git = "https://github.com/alytaphoenix/forseti" }
 
 # --- CLI subcommands ---
 clap = { version = "4", features = ["derive"] }
