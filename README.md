@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/alytaphoenix/vali/blob/main/LICENSE)
 
+![vali header](.github/header.gif)
+
 Vali is a keyboard-first Ratatui command center for durable local bots. The TUI is the bot designer, chat console, run monitor, approval surface, and scheduling cockpit. Bots persist as TOML configurations with SOUL.md and MEMORY.md files; runs execute through one of seven runtime adapters and store results in a shared redb database.
 
 Vali governs bot lifecycle and run orchestration. It does not sandbox the agent runtimes it spawns — each runtime process inherits the executing Vali process's permissions. Permission modes (`ReadOnly`, `Edit`, `FullAccess`) are advisory postures passed to the runtime, not enforced sandboxes.
